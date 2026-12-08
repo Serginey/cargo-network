@@ -1,0 +1,9 @@
+{
+  "app": { "name": "East Africa Cargo Network" },
+  "board": {
+    "title": "Malori na mizigo",
+    "trucksAvailable": "Lori inapatikana",
+    "trucksNeeded": "Lori inahitajika"
+  },
+  "common": { "language": "Lugha" }
+}

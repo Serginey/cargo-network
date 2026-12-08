@@ -1,0 +1,9 @@
+{
+  "app": { "name": "East Africa Cargo Network" },
+  "board": {
+    "title": "Ibikamyo n'imizigo",
+    "trucksAvailable": "Ikamyo irahari",
+    "trucksNeeded": "Ikamyo irakenewe"
+  },
+  "common": { "language": "Ururimi" }
+}

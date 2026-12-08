@@ -1,0 +1,9 @@
+{
+  "app": { "name": "East Africa Cargo Network" },
+  "board": {
+    "title": "Trucks and loads",
+    "trucksAvailable": "Trucks available",
+    "trucksNeeded": "Trucks needed"
+  },
+  "common": { "language": "Language" }
+}
