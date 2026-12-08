@@ -1,9 +1,53 @@
 {
-  "app": { "name": "East Africa Cargo Network" },
+  "app": {
+    "name": "East Africa Cargo Network"
+  },
   "board": {
     "title": "Trucks and loads",
     "trucksAvailable": "Trucks available",
     "trucksNeeded": "Trucks needed"
   },
-  "common": { "language": "Language" }
+  "common": {
+    "language": "Language"
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "country": "Country",
+    "phone": "Phone number",
+    "sendCode": "Send code",
+    "verifyTitle": "Enter the code",
+    "verifyHelp": "We sent you a 6-digit code. It expires in 5 minutes.",
+    "code": "Code",
+    "verify": "Verify",
+    "countries": {
+      "RW": "Rwanda",
+      "TZ": "Tanzania",
+      "KE": "Kenya",
+      "UG": "Uganda",
+      "CD": "DRC"
+    },
+    "errors": {
+      "phone": "That phone number is not valid.",
+      "human": "We could not verify you. Please try again.",
+      "slow": "Too many tries. Please wait a little.",
+      "failed": "Something went wrong. Please try again.",
+      "code": "That code is not correct."
+    }
+  },
+  "welcome": {
+    "title": "Welcome",
+    "name": "Name",
+    "company": "Company (optional)",
+    "role": "Who are you?",
+    "roles": {
+      "truck_owner": "Truck owner",
+      "cargo_owner": "Cargo owner",
+      "broker": "Broker"
+    },
+    "whatsapp": "WhatsApp number",
+    "language": "Language",
+    "consent": "I agree my name and company are shown, and my WhatsApp number is shown only to signed-in members.",
+    "save": "Save",
+    "error": "Could not save. Check what you entered."
+  }
 }

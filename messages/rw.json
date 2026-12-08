@@ -1,9 +1,53 @@
 {
-  "app": { "name": "East Africa Cargo Network" },
+  "app": {
+    "name": "East Africa Cargo Network"
+  },
   "board": {
     "title": "Ibikamyo n'imizigo",
     "trucksAvailable": "Ikamyo irahari",
     "trucksNeeded": "Ikamyo irakenewe"
   },
-  "common": { "language": "Ururimi" }
+  "common": {
+    "language": "Ururimi"
+  },
+  "auth": {
+    "signInTitle": "Injira",
+    "country": "Igihugu",
+    "phone": "Nimero ya telefone",
+    "sendCode": "Ohereza kode",
+    "verifyTitle": "Andika kode",
+    "verifyHelp": "Twaguhaye kode y’imibare 6. Irashira nyuma y’iminota 5.",
+    "code": "Kode",
+    "verify": "Emeza",
+    "countries": {
+      "RW": "Rwanda",
+      "TZ": "Tanzania",
+      "KE": "Kenya",
+      "UG": "Uganda",
+      "CD": "RDC"
+    },
+    "errors": {
+      "phone": "Nimero ya telefone ntabwo ari yo.",
+      "human": "Ntitwabashije kukwemeza. Ongera ugerageze.",
+      "slow": "Wagerageje inshuro nyinshi. Tegereza gato.",
+      "failed": "Ntibyakunze. Ongera ugerageze.",
+      "code": "Kode ntabwo ari yo."
+    }
+  },
+  "welcome": {
+    "title": "Murakaza neza",
+    "name": "Amazina",
+    "company": "Ikigo (si ngombwa)",
+    "role": "Uri nde?",
+    "roles": {
+      "truck_owner": "Nyir’ikamyo",
+      "cargo_owner": "Nyir’imizigo",
+      "broker": "Umuhuza"
+    },
+    "whatsapp": "Nimero ya WhatsApp",
+    "language": "Ururimi",
+    "consent": "Nemeye ko amazina yanjye n’ikigo bigaragara, kandi nimero yanjye ya WhatsApp igaragarizwa abanyamuryango binjiye gusa.",
+    "save": "Bika",
+    "error": "Ntibyabitswe. Reba amakuru wanditse."
+  }
 }

@@ -1,9 +1,53 @@
 {
-  "app": { "name": "East Africa Cargo Network" },
+  "app": {
+    "name": "East Africa Cargo Network"
+  },
   "board": {
     "title": "Malori na mizigo",
     "trucksAvailable": "Lori inapatikana",
     "trucksNeeded": "Lori inahitajika"
   },
-  "common": { "language": "Lugha" }
+  "common": {
+    "language": "Lugha"
+  },
+  "auth": {
+    "signInTitle": "Ingia",
+    "country": "Nchi",
+    "phone": "Namba ya simu",
+    "sendCode": "Tuma msimbo",
+    "verifyTitle": "Weka msimbo",
+    "verifyHelp": "Tumekutumia msimbo wa tarakimu 6. Unaisha baada ya dakika 5.",
+    "code": "Msimbo",
+    "verify": "Thibitisha",
+    "countries": {
+      "RW": "Rwanda",
+      "TZ": "Tanzania",
+      "KE": "Kenya",
+      "UG": "Uganda",
+      "CD": "DRC"
+    },
+    "errors": {
+      "phone": "Namba ya simu si sahihi.",
+      "human": "Hatukuweza kukuthibitisha. Jaribu tena.",
+      "slow": "Umejaribu mara nyingi. Subiri kidogo.",
+      "failed": "Imeshindikana. Jaribu tena.",
+      "code": "Msimbo si sahihi."
+    }
+  },
+  "welcome": {
+    "title": "Karibu",
+    "name": "Jina",
+    "company": "Kampuni (hiari)",
+    "role": "Wewe ni nani?",
+    "roles": {
+      "truck_owner": "Mmiliki wa lori",
+      "cargo_owner": "Mmiliki wa mizigo",
+      "broker": "Dalali"
+    },
+    "whatsapp": "Namba ya WhatsApp",
+    "language": "Lugha",
+    "consent": "Nakubali jina na kampuni yangu vionekane, na namba yangu ya WhatsApp ionekane kwa wanachama walioingia tu.",
+    "save": "Hifadhi",
+    "error": "Haikuhifadhiwa. Angalia taarifa ulizoweka."
+  }
 }
