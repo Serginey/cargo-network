@@ -61,12 +61,19 @@
       "human": "Hatukuweza kukuthibitisha. Jaribu tena.",
       "slow": "Umejaribu mara nyingi. Subiri kidogo.",
       "failed": "Imeshindikana. Jaribu tena.",
-      "code": "Msimbo si sahihi."
+      "code": "Msimbo si sahihi.",
+      "email": "Barua pepe si sahihi."
     },
     "signInSubtitle": "Weka namba yako ya simu. Tutakutumia msimbo wa tarakimu 6.",
     "phoneHelp": "Namba za Rwanda, Tanzania, Kenya, Uganda na DRC pekee.",
     "changeNumber": "Tumia namba nyingine",
-    "verifySubtitle": "Angalia ujumbe wako kwa msimbo tuliotuma."
+    "verifySubtitle": "Angalia ujumbe wako kwa msimbo tuliotuma.",
+    "email": "Barua pepe",
+    "emailHelp": "Tutatuma msimbo wa tarakimu 6 kwa barua pepe hii.",
+    "emailSignInSubtitle": "Weka barua pepe yako. Tutakutumia msimbo wa tarakimu 6.",
+    "emailVerifySubtitle": "Angalia barua pepe yako kwa msimbo tuliotuma. Angalia pia spam.",
+    "emailVerifyHelp": "Tumekutumia msimbo wa tarakimu 6. Unaisha baada ya saa 1.",
+    "changeEmail": "Tumia barua pepe nyingine"
   },
   "welcome": {
     "title": "Karibu",

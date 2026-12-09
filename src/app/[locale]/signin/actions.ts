@@ -9,7 +9,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { verifyTurnstile } from "@/lib/turnstile";
 
-const PHONE_COOKIE = "otp_phone";
+const PHONE_COOKIE = "otp_phone"; // holds the phone number or the email address
+const isPhoneMode = () => process.env.AUTH_METHOD === "phone";
+const emailOk = (v: string) => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 function hash(value: string) {
   return createHash("sha256")
@@ -25,9 +27,16 @@ export async function sendCode(formData: FormData) {
   // honeypot: real people leave this empty
   if (formData.get("website")) return back("failed");
 
-  const dial = String(formData.get("dial") ?? "250");
-  const phone = normalizePhone(String(formData.get("phone") ?? ""), dial);
-  if (!phone) return back("phone");
+  const phoneMode = isPhoneMode();
+  let phone: string | null;
+  if (phoneMode) {
+    const dial = String(formData.get("dial") ?? "250");
+    phone = normalizePhone(String(formData.get("phone") ?? ""), dial);
+    if (!phone) return back("phone");
+  } else {
+    phone = String(formData.get("email") ?? "").trim().toLowerCase();
+    if (!emailOk(phone)) return back("email");
+  }
 
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
@@ -47,7 +56,9 @@ export async function sendCode(formData: FormData) {
 
   const supabase = await createClient();
   const channel = process.env.OTP_CHANNEL === "whatsapp" ? "whatsapp" : "sms";
-  const { error } = await supabase.auth.signInWithOtp({ phone, options: { channel } });
+  const { error } = phoneMode
+    ? await supabase.auth.signInWithOtp({ phone, options: { channel } })
+    : await supabase.auth.signInWithOtp({ email: phone, options: { shouldCreateUser: true } });
   if (error) return back("failed");
 
   (await cookies()).set(PHONE_COOKIE, phone, {
@@ -74,7 +85,9 @@ export async function verifyCode(formData: FormData) {
   if (ok.data !== true) return back("slow");
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.verifyOtp({ phone, token: code.data, type: "sms" });
+  const { data, error } = phone.includes("@")
+    ? await supabase.auth.verifyOtp({ email: phone, token: code.data, type: "email" })
+    : await supabase.auth.verifyOtp({ phone, token: code.data, type: "sms" });
   if (error || !data.user) return back("code");
 
   (await cookies()).delete(PHONE_COOKIE);

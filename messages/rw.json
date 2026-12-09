@@ -61,12 +61,19 @@
       "human": "Ntitwabashije kukwemeza. Ongera ugerageze.",
       "slow": "Wagerageje inshuro nyinshi. Tegereza gato.",
       "failed": "Ntibyakunze. Ongera ugerageze.",
-      "code": "Kode ntabwo ari yo."
+      "code": "Kode ntabwo ari yo.",
+      "email": "Imeri ntabwo ari yo."
     },
     "signInSubtitle": "Andika nimero ya telefone yawe. Turakoherereza kode y’imibare 6.",
     "phoneHelp": "Nimero z’u Rwanda, Tanzania, Kenya, Uganda na RDC gusa.",
     "changeNumber": "Koresha indi nimero",
-    "verifySubtitle": "Reba ubutumwa bwawe, ubone kode twakohereje."
+    "verifySubtitle": "Reba ubutumwa bwawe, ubone kode twakohereje.",
+    "email": "Imeri",
+    "emailHelp": "Tuzohereza kode y’imibare 6 kuri iyi meri.",
+    "emailSignInSubtitle": "Andika imeri yawe. Turakoherereza kode y’imibare 6.",
+    "emailVerifySubtitle": "Reba imeri yawe, ubone kode twakohereje. Reba no muri spam.",
+    "emailVerifyHelp": "Twaguhaye kode y’imibare 6. Irashira nyuma y’isaha 1.",
+    "changeEmail": "Koresha indi meri"
   },
   "welcome": {
     "title": "Murakaza neza",

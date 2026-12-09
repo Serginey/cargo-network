@@ -10,12 +10,15 @@ import { sendCode } from "./actions";
 async function Form({ locale, searchParams }: { locale: string; searchParams: Promise<{ error?: string }> }) {
   const t = await getTranslations("auth");
   const { error } = await searchParams;
+  const phoneMode = process.env.AUTH_METHOD === "phone";
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   return (
     <form action={sendCode} className="mt-6 flex flex-col gap-5">
       <input type="hidden" name="locale" value={locale} />
       {/* honeypot */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      {phoneMode ? (
+        <>
       <label>
         <span className="label">{t("country")}</span>
         <select name="dial" className="field" defaultValue="250">
@@ -29,6 +32,14 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
         <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required autoFocus placeholder="788 123 456" className="field text-lg tracking-wide" />
         <span className="hint">{t("phoneHelp")}</span>
       </label>
+        </>
+      ) : (
+        <label>
+          <span className="label">{t("email")}</span>
+          <input name="email" type="email" inputMode="email" autoComplete="email" required autoFocus placeholder="name@example.com" className="field text-lg" />
+          <span className="hint">{t("emailHelp")}</span>
+        </label>
+      )}
       {siteKey && (
         <>
           <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
@@ -51,7 +62,7 @@ export default async function SignInPage({
   setRequestLocale(locale);
   const t = await getTranslations("auth");
   return (
-    <AuthShell title={t("signInTitle")} subtitle={t("signInSubtitle")} icon={<Phone className="h-7 w-7" />}>
+    <AuthShell title={t("signInTitle")} subtitle={process.env.AUTH_METHOD === "phone" ? t("signInSubtitle") : t("emailSignInSubtitle")} icon={<Phone className="h-7 w-7" />}>
       <Suspense fallback={<div className="skeleton mt-6 h-64" />}>
         <Form locale={locale} searchParams={searchParams} />
       </Suspense>

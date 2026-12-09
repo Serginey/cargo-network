@@ -61,12 +61,19 @@
       "human": "We could not verify you. Please try again.",
       "slow": "Too many tries. Please wait a little.",
       "failed": "Something went wrong. Please try again.",
-      "code": "That code is not correct."
+      "code": "That code is not correct.",
+      "email": "That email address is not valid."
     },
     "signInSubtitle": "Enter your phone number. We will send you a 6-digit code.",
     "phoneHelp": "Rwanda, Tanzania, Kenya, Uganda and DRC numbers only.",
     "changeNumber": "Use a different number",
-    "verifySubtitle": "Check your messages for the code we just sent."
+    "verifySubtitle": "Check your messages for the code we just sent.",
+    "email": "Email address",
+    "emailHelp": "We will send a 6-digit code to this email.",
+    "emailSignInSubtitle": "Enter your email. We will send you a 6-digit code.",
+    "emailVerifySubtitle": "Check your email for the code we just sent. Look in spam too.",
+    "emailVerifyHelp": "We sent you a 6-digit code. It expires in 1 hour.",
+    "changeEmail": "Use a different email"
   },
   "welcome": {
     "title": "Welcome",
