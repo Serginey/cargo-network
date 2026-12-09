@@ -303,7 +303,7 @@
     "sms": {
       // Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      "enabled": false,
+      "enabled": true,
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
@@ -313,17 +313,23 @@
 
       // Use pre-defined map of phone number to OTP for testing.
       // Keys are the phone number with country code and without the + prefix.
-      // "test_otp": {
-      //   "14152127777": "123456"
-      // },
+      // LOCAL DEMO ONLY: these numbers skip the SMS provider and always accept 123456.
+      // This file configures the local stack only; never add test numbers to a hosted project.
+      "test_otp": {
+        "250788000001": "123456",
+        "250788000002": "123456",
+        "250788000003": "123456"
+      },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
       "twilio": {
-        "enabled": false,
-        "account_sid": "",
-        "message_service_sid": "",
-        // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
-        "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+        // LOCAL DEMO: a provider must be on for test_otp to work. These are placeholders, so only the
+        // test numbers above can sign in locally. For a real provider use env() for the token:
+        // "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+        "enabled": true,
+        "account_sid": "ACdemo00000000000000000000000000",
+        "message_service_sid": "MGdemo00000000000000000000000000",
+        "auth_token": "local-demo-placeholder"
       }
     },
 

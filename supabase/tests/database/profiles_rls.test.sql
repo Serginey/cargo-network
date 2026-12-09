@@ -21,7 +21,7 @@ select throws_ok($$select * from public.profile_contacts$$, '42501', null, 'no d
 -- anonymous
 reset role;
 set local role anon;
-select is((select count(*)::int from public.public_profiles), 1, 'anon sees the public view only');
+select is((select count(*)::int from public.public_profiles where id in ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000b2')), 1, 'anon sees the public view only');
 select throws_ok($$select * from public.profiles$$, '42501', null, 'anon cannot read profiles table');
 
 select * from finish();

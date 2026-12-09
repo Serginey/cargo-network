@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -26,8 +28,14 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   return (
     <html lang={locale}>
-      <body className="min-h-dvh bg-background text-foreground antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <body className="bg-background text-foreground antialiased">
+        <NextIntlClientProvider>
+          <div className="flex min-h-dvh flex-col">
+            <Header locale={locale} />
+            <div className="flex-1">{children}</div>
+            <Footer locale={locale} />
+          </div>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

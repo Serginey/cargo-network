@@ -5,7 +5,37 @@
   "board": {
     "title": "Ibikamyo n'imizigo",
     "trucksAvailable": "Ikamyo irahari",
-    "trucksNeeded": "Ikamyo irakenewe"
+    "trucksNeeded": "Ikamyo irakenewe",
+    "postTruck": "Shyiraho ikamyo",
+    "postLoad": "Shyiraho umutwaro",
+    "filters": {
+      "from": "Aho ivuye",
+      "to": "Aho ijya",
+      "line": "Sosiyete y'amato",
+      "size": "Ingano",
+      "date": "Guhera ku itariki",
+      "any": "Byose",
+      "apply": "Hitamo",
+      "clear": "Siba"
+    },
+    "empty": "Nta byatangajwe bihuye.",
+    "more": "Erekana ibindi",
+    "trucks": "{count, plural, one {Ikamyo #} other {Amakamyo #}}",
+    "expiresIn": "Irashira mu minsi {days}",
+    "expiresToday": "Irashira uyu munsi",
+    "filtersToggle": "Hitamo",
+    "results": "{count, plural, one {Igitangazo #} other {Ibitangazo #}}",
+    "emptyTitle": "Nta cyo kuri hano",
+    "emptyHelp": "Gerageza gukuraho akayunguruzo, cyangwa ube uwa mbere utangaza.",
+    "tryClear": "Siba byose",
+    "search": "Shakisha",
+    "routeTitle": "Ujya he?",
+    "anySize": "Ingano zose",
+    "anyLine": "Sosiyete zose",
+    "removeFilter": "Kuraho akayunguruzo",
+    "postsCount": "{count, plural, one {Igitangazo #} other {Ibitangazo #}}",
+    "newest": "Ibishya mbere",
+    "trucksShort": "Amakamyo"
   },
   "common": {
     "language": "Ururimi"
@@ -32,7 +62,11 @@
       "slow": "Wagerageje inshuro nyinshi. Tegereza gato.",
       "failed": "Ntibyakunze. Ongera ugerageze.",
       "code": "Kode ntabwo ari yo."
-    }
+    },
+    "signInSubtitle": "Andika nimero ya telefone yawe. Turakoherereza kode y’imibare 6.",
+    "phoneHelp": "Nimero z’u Rwanda, Tanzania, Kenya, Uganda na RDC gusa.",
+    "changeNumber": "Koresha indi nimero",
+    "verifySubtitle": "Reba ubutumwa bwawe, ubone kode twakohereje."
   },
   "welcome": {
     "title": "Murakaza neza",
@@ -48,6 +82,112 @@
     "language": "Ururimi",
     "consent": "Nemeye ko amazina yanjye n’ikigo bigaragara, kandi nimero yanjye ya WhatsApp igaragarizwa abanyamuryango binjiye gusa.",
     "save": "Bika",
-    "error": "Ntibyabitswe. Reba amakuru wanditse."
+    "error": "Ntibyabitswe. Reba amakuru wanditse.",
+    "subtitle": "Amakuru make kugira ngo abantu bizere ibyo utangaza.",
+    "step": "Amakuru yawe"
+  },
+  "nav": {
+    "signIn": "Injira",
+    "signOut": "Sohoka",
+    "language": "Ururimi",
+    "post": "Tangaza"
+  },
+  "places": {
+    "other": "Ahandi ({country})",
+    "countries": {
+      "RW": "Rwanda",
+      "TZ": "Tanzania",
+      "KE": "Kenya",
+      "UG": "Uganda",
+      "CD": "RDC",
+      "BI": "Burundi"
+    }
+  },
+  "lines": {
+    "CMA_CGM": "CMA CGM",
+    "PIL": "PIL",
+    "MAERSK": "Maersk",
+    "MSC": "MSC",
+    "OTHER": "Indi sosiyete",
+    "NONE": "Nta sosiyete"
+  },
+  "states": {
+    "empty": "Kontineri irimo ubusa",
+    "loaded": "Kontineri yuzuye"
+  },
+  "roles": {
+    "truck_owner": "Nyir’ikamyo",
+    "cargo_owner": "Nyir’imizigo",
+    "broker": "Umuhuza"
+  },
+  "post": {
+    "newTruck": "Shyiraho ikamyo",
+    "newLoad": "Shyiraho umutwaro",
+    "type": "Ubwoko",
+    "from": "Aho ivuye",
+    "to": "Aho ijya",
+    "lines": "Sosiyete z'amato",
+    "sizes": "Ingano za kontineri",
+    "state": "Kontineri",
+    "trucks": "Umubare w'amakamyo",
+    "date": "Izaba ihari ku itariki",
+    "note": "Icyo wongeraho (si ngombwa)",
+    "noteHelp": "Inyuguti zitarenze 140. Nta murongo cyangwa nimero ya telefone: abantu bakwandikira kuri WhatsApp.",
+    "submit": "Tangaza",
+    "pick": "Hitamo…",
+    "errors": {
+      "invalid": "Reba ibyo wanditse.",
+      "limit": "Ufite ibyatangajwe 3 bikora. Banza ugaragaze ko kimwe cyabonetse.",
+      "duplicate": "Uyu muhanda n'iyi ngano wabishyizeho uyu munsi.",
+      "slow": "Wagerageje inshuro nyinshi uyu munsi. Tegereza.",
+      "failed": "Ntibyakunze. Ongera ugerageze.",
+      "contact": "Ntibyashobotse gufungura. Ongera ugerageze."
+    },
+    "postedBy": "Byatangajwe na",
+    "contact": "Vugana kuri WhatsApp",
+    "share": "Sangiza kuri WhatsApp",
+    "signInToContact": "Injira kugira ngo uvugane",
+    "found": "Byabonetse, murakoze",
+    "foundHelp": "Bikura iki cyatangajwe ku rutonde.",
+    "statusFound": "Iki cyatangajwe cyagaragajwe ko cyabonetse.",
+    "statusExpired": "Iki cyatangajwe cyararangiye.",
+    "yours": "Iki ni icyawe.",
+    "back": "Subira ku rutonde",
+    "notFound": "Iki cyatangajwe ntikikiboneka.",
+    "summary": "{from} → {to} · {trucks} · {sizes} · {lines} · {date}",
+    "contactMessage": "Muraho, nabonye icyo mwatangaje kuri Cargo Network: {summary} {url}",
+    "shareMessage": "Cargo Network: {summary} {url}",
+    "subtitleTruck": "Bwira abantu aho ikamyo yawe ijya n’igihe izaba ihari.",
+    "subtitleLoad": "Bwira ba nyir’ibikamyo icyo gikwiye gutwarwa n’igihe.",
+    "sectionRoute": "Inzira",
+    "sectionCargo": "Umutwaro",
+    "sectionWhen": "Amakamyo n’itariki",
+    "contactHelp": "Bifungura WhatsApp ubutumwa bwateguwe.",
+    "details": "Amakuru arambuye",
+    "route": "Inzira",
+    "kindTruck": "Ikamyo irahari",
+    "kindLoad": "Ikamyo irakenewe",
+    "shareHelp": "Sangiza iki gitangazo mu itsinda ryawe rya WhatsApp."
+  },
+  "home": {
+    "badge": "Urubuga rw’ibikamyo n’imizigo muri Afurika y’Iburasirazuba",
+    "kicker": "Rwanda · Tanzania · Kenya · Uganda · RDC",
+    "title": "Shaka ikamyo. Shaka umutwaro",
+    "subtitle": "Tangaza rimwe maze ubonwe na ba nyir’ibikamyo na ba nyir’imizigo mu karere kose. Muvugane kuri WhatsApp nk’uko mubisanzwe.",
+    "statTrucks": "{count, plural, one {Ikamyo # irahari} other {Amakamyo # arahari}}",
+    "statLoads": "{count, plural, one {Umutwaro # urategereje} other {Imitwaro # iratengereje}}",
+    "statCountries": "Ibihugu 5",
+    "browse": "Reba urutonde",
+    "howTitle": "Uko bikora",
+    "step1Title": "Tangaza mu munota umwe",
+    "step1Text": "Hitamo inzira, ingano ya kontineri n’itariki. Nta mpapuro ndende.",
+    "step2Title": "Bakubone",
+    "step2Text": "Icyo watangaje kigaragara rimwe, hamwe n’izina ryawe n’ikigo, ngo abantu bakwizere.",
+    "step3Title": "Muvugane kuri WhatsApp",
+    "step3Text": "Abanyamuryango bakanda Vugana maze ikiganiro gifunguke amakuru yamaze gutegurwa."
+  },
+  "footer": {
+    "tagline": "Duhuza ba nyir’ibikamyo na ba nyir’imizigo muri Afurika y’Iburasirazuba.",
+    "note": "Nimero za telefone zigaragarizwa gusa abanyamuryango binjiye, igitangazo kimwe icyarimwe."
   }
 }

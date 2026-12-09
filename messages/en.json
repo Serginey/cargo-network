@@ -5,7 +5,37 @@
   "board": {
     "title": "Trucks and loads",
     "trucksAvailable": "Trucks available",
-    "trucksNeeded": "Trucks needed"
+    "trucksNeeded": "Trucks needed",
+    "postTruck": "Post a truck",
+    "postLoad": "Post a load",
+    "filters": {
+      "from": "From",
+      "to": "To",
+      "line": "Shipping line",
+      "size": "Size",
+      "date": "From date",
+      "any": "Any",
+      "apply": "Filter",
+      "clear": "Clear"
+    },
+    "empty": "No posts match yet.",
+    "more": "Show more",
+    "trucks": "{count, plural, one {# truck} other {# trucks}}",
+    "expiresIn": "Expires in {days, plural, one {# day} other {# days}}",
+    "expiresToday": "Expires today",
+    "filtersToggle": "Filters",
+    "results": "{count, plural, one {# post} other {# posts}}",
+    "emptyTitle": "Nothing here yet",
+    "emptyHelp": "Try clearing a filter, or be the first to post.",
+    "tryClear": "Clear filters",
+    "search": "Search",
+    "routeTitle": "Where to?",
+    "anySize": "Any size",
+    "anyLine": "Any line",
+    "removeFilter": "Remove filter",
+    "postsCount": "{count, plural, one {# post} other {# posts}}",
+    "newest": "Newest first",
+    "trucksShort": "Trucks"
   },
   "common": {
     "language": "Language"
@@ -32,7 +62,11 @@
       "slow": "Too many tries. Please wait a little.",
       "failed": "Something went wrong. Please try again.",
       "code": "That code is not correct."
-    }
+    },
+    "signInSubtitle": "Enter your phone number. We will send you a 6-digit code.",
+    "phoneHelp": "Rwanda, Tanzania, Kenya, Uganda and DRC numbers only.",
+    "changeNumber": "Use a different number",
+    "verifySubtitle": "Check your messages for the code we just sent."
   },
   "welcome": {
     "title": "Welcome",
@@ -48,6 +82,112 @@
     "language": "Language",
     "consent": "I agree my name and company are shown, and my WhatsApp number is shown only to signed-in members.",
     "save": "Save",
-    "error": "Could not save. Check what you entered."
+    "error": "Could not save. Check what you entered.",
+    "subtitle": "A few details so people can trust your posts.",
+    "step": "Your details"
+  },
+  "nav": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "language": "Language",
+    "post": "Post"
+  },
+  "places": {
+    "other": "Other ({country})",
+    "countries": {
+      "RW": "Rwanda",
+      "TZ": "Tanzania",
+      "KE": "Kenya",
+      "UG": "Uganda",
+      "CD": "DRC",
+      "BI": "Burundi"
+    }
+  },
+  "lines": {
+    "CMA_CGM": "CMA CGM",
+    "PIL": "PIL",
+    "MAERSK": "Maersk",
+    "MSC": "MSC",
+    "OTHER": "Other line",
+    "NONE": "No line"
+  },
+  "states": {
+    "empty": "Empty container",
+    "loaded": "Loaded container"
+  },
+  "roles": {
+    "truck_owner": "Truck owner",
+    "cargo_owner": "Cargo owner",
+    "broker": "Broker"
+  },
+  "post": {
+    "newTruck": "Post a truck",
+    "newLoad": "Post a load",
+    "type": "Type",
+    "from": "From",
+    "to": "To",
+    "lines": "Shipping lines",
+    "sizes": "Container sizes",
+    "state": "Container",
+    "trucks": "Number of trucks",
+    "date": "Available on",
+    "note": "Note (optional)",
+    "noteHelp": "Up to 140 characters. No links or phone numbers: people contact you with the WhatsApp button.",
+    "submit": "Publish",
+    "pick": "Choose…",
+    "errors": {
+      "invalid": "Please check the form.",
+      "limit": "You already have 3 active posts. Mark one as found first.",
+      "duplicate": "You already posted this route and size today.",
+      "slow": "Too many tries today. Please wait.",
+      "failed": "Something went wrong. Please try again.",
+      "contact": "Could not open the contact. Please try again."
+    },
+    "postedBy": "Posted by",
+    "contact": "Contact on WhatsApp",
+    "share": "Share to WhatsApp",
+    "signInToContact": "Sign in to contact",
+    "found": "Found, thank you",
+    "foundHelp": "Hides this post from the board.",
+    "statusFound": "This post is marked as found.",
+    "statusExpired": "This post has expired.",
+    "yours": "This is your post.",
+    "back": "Back to the board",
+    "notFound": "This post is not available any more.",
+    "summary": "{from} → {to} · {trucks} · {sizes} · {lines} · {date}",
+    "contactMessage": "Hello, I saw your post on the Cargo Network: {summary} {url}",
+    "shareMessage": "Cargo Network: {summary} {url}",
+    "subtitleTruck": "Tell people where your truck is going and when it is free.",
+    "subtitleLoad": "Tell truck owners what needs to move and when.",
+    "sectionRoute": "Route",
+    "sectionCargo": "Cargo",
+    "sectionWhen": "Trucks and date",
+    "contactHelp": "Opens WhatsApp with a message ready to send.",
+    "details": "Details",
+    "route": "Route",
+    "kindTruck": "Truck available",
+    "kindLoad": "Truck needed",
+    "shareHelp": "Share this post in your WhatsApp group."
+  },
+  "home": {
+    "badge": "Truck and load board for East Africa",
+    "kicker": "Rwanda · Tanzania · Kenya · Uganda · DRC",
+    "title": "Find a truck. Find a load",
+    "subtitle": "Post once and get found by truck owners and cargo owners across the region. Talk on WhatsApp, the way you already do.",
+    "statTrucks": "{count, plural, one {# truck available} other {# trucks available}}",
+    "statLoads": "{count, plural, one {# load waiting} other {# loads waiting}}",
+    "statCountries": "5 countries",
+    "browse": "Browse the board",
+    "howTitle": "How it works",
+    "step1Title": "Post in a minute",
+    "step1Text": "Choose the route, container size and date. No long forms.",
+    "step2Title": "Get found",
+    "step2Text": "Your post shows once, with your name and company, so people can trust it.",
+    "step3Title": "Chat on WhatsApp",
+    "step3Text": "Members tap Contact and the chat opens with the details ready."
+  },
+  "footer": {
+    "tagline": "Connecting truck owners and cargo owners across East Africa.",
+    "note": "Phone numbers are shown only to signed-in members, one post at a time."
   }
 }

@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { COUNTRIES } from "@/lib/phone";
+import { AuthShell } from "@/components/AuthShell";
+import { ErrorNotice } from "@/components/Notice";
+import { Phone } from "@/components/Icons";
+import { SubmitButton } from "@/components/SubmitButton";
 import { sendCode } from "./actions";
 
 async function Form({ locale, searchParams }: { locale: string; searchParams: Promise<{ error?: string }> }) {
@@ -8,21 +12,22 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
   const { error } = await searchParams;
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   return (
-    <form action={sendCode} className="mt-6 flex flex-col gap-4">
+    <form action={sendCode} className="mt-6 flex flex-col gap-5">
       <input type="hidden" name="locale" value={locale} />
       {/* honeypot */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      <label className="flex flex-col gap-1">
-        <span>{t("country")}</span>
-        <select name="dial" className="rounded border p-3" defaultValue="250">
+      <label>
+        <span className="label">{t("country")}</span>
+        <select name="dial" className="field" defaultValue="250">
           {COUNTRIES.map((c) => (
             <option key={c.code} value={c.dial}>{t(`countries.${c.code}`)} (+{c.dial})</option>
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1">
-        <span>{t("phone")}</span>
-        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required className="rounded border p-3" />
+      <label>
+        <span className="label">{t("phone")}</span>
+        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required autoFocus placeholder="788 123 456" className="field text-lg tracking-wide" />
+        <span className="hint">{t("phoneHelp")}</span>
       </label>
       {siteKey && (
         <>
@@ -30,8 +35,8 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
           <div className="cf-turnstile" data-sitekey={siteKey} />
         </>
       )}
-      {error && <p role="alert" className="text-red-700">{t(`errors.${error}`)}</p>}
-      <button className="rounded bg-foreground p-3 text-background">{t("sendCode")}</button>
+      {error && <ErrorNotice>{t(`errors.${error}`)}</ErrorNotice>}
+      <SubmitButton className="btn-orange w-full">{t("sendCode")}</SubmitButton>
     </form>
   );
 }
@@ -46,11 +51,10 @@ export default async function SignInPage({
   setRequestLocale(locale);
   const t = await getTranslations("auth");
   return (
-    <main className="mx-auto max-w-md p-4">
-      <h1 className="text-xl font-semibold">{t("signInTitle")}</h1>
-      <Suspense>
+    <AuthShell title={t("signInTitle")} subtitle={t("signInSubtitle")} icon={<Phone className="h-7 w-7" />}>
+      <Suspense fallback={<div className="skeleton mt-6 h-64" />}>
         <Form locale={locale} searchParams={searchParams} />
       </Suspense>
-    </main>
+    </AuthShell>
   );
 }

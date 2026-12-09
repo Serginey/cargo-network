@@ -1,24 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/* Palette follows nselogistics.rw: navy + blue, orange accent, green for "go". */
+@theme {
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-background: #f8f9fb;
+  --color-foreground: #0f1b33;
+  --color-ink: #0f1b33;
+  --color-muted: #4a5468;
+  --color-line: #dde3ec;
+  --color-navy: #0b1f45;
+  --color-navy-700: #1b3670;
+  --color-navy-800: #12295a;
+  --color-brand: #1a4fb5;
+  --color-brand-50: #eef3fc;
+  --color-brand-100: #dce6f8;
+  --color-orange: #f58220;
+  --color-orange-600: #e3710f;
+  --color-orange-50: #fef3e8;
+  --color-orange-text: #b4530a;
+  --color-leaf: #267a35;
+  --color-leaf-50: #eaf6ec;
+  --color-leaf-bright: #3bb54a;
+  --color-wa: #25d366;
+  --color-wa-dark: #1fbe5b;
+  --color-danger: #b91c1c;
+  --color-danger-50: #fef2f2;
+  --shadow-card: 0 1px 2px rgb(11 31 69 / 0.05), 0 4px 16px -4px rgb(11 31 69 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 31 69 / 0.06), 0 12px 28px -8px rgb(11 31 69 / 0.18);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold
+    transition duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+}
+@utility btn-orange { @apply btn bg-orange text-navy shadow-card hover:bg-orange-600 hover:shadow-lift; }
+@utility btn-navy { @apply btn bg-navy text-white shadow-card hover:bg-navy-700; }
+@utility btn-wa { @apply btn bg-wa text-[#0b2e17] shadow-card hover:bg-wa-dark hover:shadow-lift; }
+@utility btn-outline { @apply btn border border-line bg-white text-navy hover:border-navy/40 hover:bg-brand-50; }
+@utility btn-ghost-light { @apply btn border border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20; }
+
+@utility field {
+  @apply min-h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-ink
+    transition placeholder:text-muted/60 hover:border-navy/30 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15;
+}
+@utility label { @apply mb-1.5 block text-sm font-semibold text-navy; }
+@utility hint { @apply mt-1.5 text-[13px] text-muted; }
+@utility card { @apply rounded-2xl border border-line bg-white shadow-card; }
+@utility badge { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold; }
+
+select.field {
+  @apply appearance-none bg-no-repeat pr-10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234a5468' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.85rem center;
+}
+
+/* checkbox / radio rendered as a tappable chip: <label class="chip"><input/><span/></label> */
+.chip { position: relative; display: inline-flex; flex-shrink: 0; cursor: pointer; user-select: none; white-space: nowrap; }
+.chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.chip span {
+  @apply inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy transition;
+}
+.chip:hover span { border-color: rgb(11 31 69 / 0.4); }
+.chip input:checked + span { @apply border-navy bg-navy text-white; }
+.chip input:focus-visible + span { box-shadow: 0 0 0 4px rgb(26 79 181 / 0.3); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.rise { animation: rise 0.35s ease-out both; }
+.skeleton {
+  background: linear-gradient(90deg, #eef1f6 25%, #f8f9fb 50%, #eef1f6 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .skeleton { animation: none; }
+  .btn { transition: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@keyframes drive { from { left: 0; } to { left: calc(100% - 28px); } }
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.6); opacity: 0; } }
+.ping-soft { animation: ping-soft 2.4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) { .ping-soft { animation: none; } }
+

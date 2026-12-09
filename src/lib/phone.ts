@@ -23,6 +23,9 @@ export function normalizePhone(input: string, defaultDial: string): string | nul
     full = digits.slice(1);
   } else if (digits.startsWith("0")) {
     full = defaultDial + digits.slice(1);
+  } else if (digits.length === 9) {
+    // typed without the leading 0 or country code, e.g. 788123456
+    full = defaultDial + digits;
   } else {
     full = digits;
   }

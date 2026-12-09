@@ -4,8 +4,38 @@
   },
   "board": {
     "title": "Malori na mizigo",
-    "trucksAvailable": "Lori inapatikana",
-    "trucksNeeded": "Lori inahitajika"
+    "trucksAvailable": "Malori yanapatikana",
+    "trucksNeeded": "Malori yanahitajika",
+    "postTruck": "Weka lori",
+    "postLoad": "Weka mzigo",
+    "filters": {
+      "from": "Kutoka",
+      "to": "Kwenda",
+      "line": "Kampuni ya meli",
+      "size": "Ukubwa",
+      "date": "Kuanzia tarehe",
+      "any": "Yoyote",
+      "apply": "Chuja",
+      "clear": "Futa"
+    },
+    "empty": "Hakuna matangazo yanayolingana bado.",
+    "more": "Onyesha zaidi",
+    "trucks": "{count, plural, one {Lori #} other {Malori #}}",
+    "expiresIn": "Inaisha baada ya siku {days}",
+    "expiresToday": "Inaisha leo",
+    "filtersToggle": "Chuja",
+    "results": "{count, plural, one {Tangazo #} other {Matangazo #}}",
+    "emptyTitle": "Hakuna kitu hapa bado",
+    "emptyHelp": "Jaribu kuondoa kichujio, au uwe wa kwanza kuweka tangazo.",
+    "tryClear": "Futa vichujio",
+    "search": "Tafuta",
+    "routeTitle": "Unaenda wapi?",
+    "anySize": "Ukubwa wowote",
+    "anyLine": "Kampuni yoyote",
+    "removeFilter": "Ondoa kichujio",
+    "postsCount": "{count, plural, one {Tangazo #} other {Matangazo #}}",
+    "newest": "Mapya kwanza",
+    "trucksShort": "Malori"
   },
   "common": {
     "language": "Lugha"
@@ -32,7 +62,11 @@
       "slow": "Umejaribu mara nyingi. Subiri kidogo.",
       "failed": "Imeshindikana. Jaribu tena.",
       "code": "Msimbo si sahihi."
-    }
+    },
+    "signInSubtitle": "Weka namba yako ya simu. Tutakutumia msimbo wa tarakimu 6.",
+    "phoneHelp": "Namba za Rwanda, Tanzania, Kenya, Uganda na DRC pekee.",
+    "changeNumber": "Tumia namba nyingine",
+    "verifySubtitle": "Angalia ujumbe wako kwa msimbo tuliotuma."
   },
   "welcome": {
     "title": "Karibu",
@@ -48,6 +82,112 @@
     "language": "Lugha",
     "consent": "Nakubali jina na kampuni yangu vionekane, na namba yangu ya WhatsApp ionekane kwa wanachama walioingia tu.",
     "save": "Hifadhi",
-    "error": "Haikuhifadhiwa. Angalia taarifa ulizoweka."
+    "error": "Haikuhifadhiwa. Angalia taarifa ulizoweka.",
+    "subtitle": "Maelezo machache ili watu waamini matangazo yako.",
+    "step": "Maelezo yako"
+  },
+  "nav": {
+    "signIn": "Ingia",
+    "signOut": "Toka",
+    "language": "Lugha",
+    "post": "Weka"
+  },
+  "places": {
+    "other": "Nyingine ({country})",
+    "countries": {
+      "RW": "Rwanda",
+      "TZ": "Tanzania",
+      "KE": "Kenya",
+      "UG": "Uganda",
+      "CD": "DRC",
+      "BI": "Burundi"
+    }
+  },
+  "lines": {
+    "CMA_CGM": "CMA CGM",
+    "PIL": "PIL",
+    "MAERSK": "Maersk",
+    "MSC": "MSC",
+    "OTHER": "Kampuni nyingine",
+    "NONE": "Hakuna kampuni"
+  },
+  "states": {
+    "empty": "Kontena tupu",
+    "loaded": "Kontena yenye mzigo"
+  },
+  "roles": {
+    "truck_owner": "Mmiliki wa lori",
+    "cargo_owner": "Mmiliki wa mzigo",
+    "broker": "Dalali"
+  },
+  "post": {
+    "newTruck": "Weka lori",
+    "newLoad": "Weka mzigo",
+    "type": "Aina",
+    "from": "Kutoka",
+    "to": "Kwenda",
+    "lines": "Kampuni za meli",
+    "sizes": "Ukubwa wa kontena",
+    "state": "Kontena",
+    "trucks": "Idadi ya malori",
+    "date": "Inapatikana tarehe",
+    "note": "Maelezo (si lazima)",
+    "noteHelp": "Hadi herufi 140. Bila viungo wala namba za simu: watu watakuandikia kupitia kitufe cha WhatsApp.",
+    "submit": "Chapisha",
+    "pick": "Chagua…",
+    "errors": {
+      "invalid": "Tafadhali angalia fomu.",
+      "limit": "Tayari una matangazo 3 yanayofanya kazi. Weka alama kuwa moja limepatikana kwanza.",
+      "duplicate": "Tayari umeweka njia na ukubwa huu leo.",
+      "slow": "Umejaribu mara nyingi leo. Tafadhali subiri.",
+      "failed": "Hitilafu imetokea. Jaribu tena.",
+      "contact": "Imeshindikana kufungua mawasiliano. Jaribu tena."
+    },
+    "postedBy": "Imewekwa na",
+    "contact": "Wasiliana kwenye WhatsApp",
+    "share": "Shiriki kwenye WhatsApp",
+    "signInToContact": "Ingia ili uwasiliane",
+    "found": "Imepatikana, asante",
+    "foundHelp": "Inaondoa tangazo hili kwenye ubao.",
+    "statusFound": "Tangazo hili limewekwa alama kuwa limepatikana.",
+    "statusExpired": "Tangazo hili limeisha muda.",
+    "yours": "Hili ni tangazo lako.",
+    "back": "Rudi kwenye ubao",
+    "notFound": "Tangazo hili halipatikani tena.",
+    "summary": "{from} → {to} · {trucks} · {sizes} · {lines} · {date}",
+    "contactMessage": "Habari, nimeona tangazo lako kwenye Cargo Network: {summary} {url}",
+    "shareMessage": "Cargo Network: {summary} {url}",
+    "subtitleTruck": "Waambie watu lori lako linaenda wapi na litakuwa wazi lini.",
+    "subtitleLoad": "Waambie wamiliki wa malori nini kinahitaji kusafirishwa na lini.",
+    "sectionRoute": "Njia",
+    "sectionCargo": "Mzigo",
+    "sectionWhen": "Malori na tarehe",
+    "contactHelp": "Inafungua WhatsApp na ujumbe tayari kutumwa.",
+    "details": "Maelezo",
+    "route": "Njia",
+    "kindTruck": "Lori linapatikana",
+    "kindLoad": "Lori linahitajika",
+    "shareHelp": "Shiriki tangazo hili kwenye kundi lako la WhatsApp."
+  },
+  "home": {
+    "badge": "Ubao wa malori na mizigo kwa Afrika Mashariki",
+    "kicker": "Rwanda · Tanzania · Kenya · Uganda · DRC",
+    "title": "Tafuta lori. Tafuta mzigo",
+    "subtitle": "Weka tangazo mara moja na uonekane na wamiliki wa malori na wa mizigo kote kanda. Zungumza kwenye WhatsApp, kama kawaida yenu.",
+    "statTrucks": "{count, plural, one {Lori # linapatikana} other {Malori # yanapatikana}}",
+    "statLoads": "{count, plural, one {Mzigo # unasubiri} other {Mizigo # inasubiri}}",
+    "statCountries": "Nchi 5",
+    "browse": "Angalia ubao",
+    "howTitle": "Jinsi inavyofanya kazi",
+    "step1Title": "Weka tangazo kwa dakika moja",
+    "step1Text": "Chagua njia, ukubwa wa kontena na tarehe. Hakuna fomu ndefu.",
+    "step2Title": "Uonekane",
+    "step2Text": "Tangazo lako linaonekana mara moja, na jina lako na kampuni, ili watu wakuamini.",
+    "step3Title": "Zungumza kwenye WhatsApp",
+    "step3Text": "Wanachama wanabonyeza Wasiliana na mazungumzo yanafunguka na maelezo tayari."
+  },
+  "footer": {
+    "tagline": "Tunaunganisha wamiliki wa malori na wa mizigo kote Afrika Mashariki.",
+    "note": "Namba za simu zinaonyeshwa kwa wanachama walioingia tu, tangazo moja kwa wakati."
   }
 }
