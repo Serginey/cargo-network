@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { ROLES } from "@/lib/validators";
+import { COUNTRIES } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 import { AuthShell } from "@/components/AuthShell";
 import { ErrorNotice } from "@/components/Notice";
@@ -11,6 +12,7 @@ import { saveProfile } from "./actions";
 
 async function Form({ locale, searchParams }: { locale: string; searchParams: Promise<{ error?: string }> }) {
   const t = await getTranslations("welcome");
+  const ta = await getTranslations("auth");
   const { error } = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -18,6 +20,11 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
   const { data: profile } = await supabase.from("profiles").select("full_name, company, role, language").eq("id", user.id).maybeSingle();
   const { data: whatsapp } = await supabase.rpc("get_my_whatsapp");
   const current = profile?.role ?? "";
+  // Split a saved number (+250788123456) into its country and the local part.
+  const saved = (whatsapp ?? (user.phone ? `+${user.phone}` : "")).replace(/\D/g, "");
+  const country = COUNTRIES.find((c) => saved.startsWith(c.dial));
+  const dial = country?.dial ?? "250";
+  const local = country ? saved.slice(country.dial.length) : saved;
   return (
     <form action={saveProfile} className="mt-6 flex flex-col gap-5">
       <input type="hidden" name="locale" value={locale} />
@@ -36,8 +43,17 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
           ))}
         </div>
       </fieldset>
-      <label><span className="label">{t("whatsapp")}</span>
-        <input name="whatsapp" type="tel" inputMode="tel" required defaultValue={whatsapp ?? (user.phone ? `+${user.phone}` : "")} className="field" /></label>
+      <div>
+        <span className="label">{t("whatsapp")}</span>
+        <div className="flex gap-2">
+          <select name="dial" aria-label={ta("country")} defaultValue={dial} className="field w-auto shrink-0">
+            {COUNTRIES.map((c) => (
+              <option key={c.code} value={c.dial}>{ta(`countries.${c.code}`)} (+{c.dial})</option>
+            ))}
+          </select>
+          <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel-national" required placeholder="788 123 456" defaultValue={local} className="field min-w-0 flex-1" />
+        </div>
+      </div>
       <label><span className="label">{t("language")}</span>
         <select name="language" defaultValue={profile?.language ?? locale} className="field">
           <option value="rw">Kinyarwanda</option><option value="sw">Kiswahili</option><option value="en">English</option>
