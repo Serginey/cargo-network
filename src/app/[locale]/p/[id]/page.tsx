@@ -12,6 +12,7 @@ import { postUrl, shareUrl } from "@/lib/whatsapp";
 import { Avatar, KindBadge } from "@/components/Badge";
 import { ArrowRight, Box, Calendar, Check, Chevron, Lock, Share, Ship, Truck, WhatsApp } from "@/components/Icons";
 import { ErrorNotice } from "@/components/Notice";
+import { PostCard } from "@/components/PostCard";
 import { SubmitButton } from "@/components/SubmitButton";
 import { contactPoster, markFound } from "./actions";
 
@@ -22,6 +23,14 @@ async function getPublicPost(id: string): Promise<PostRow | null> {
   cacheLife({ stale: 60, revalidate: 120, expire: 600 });
   const { data } = await createAnonClient().from("board_posts").select("*").eq("id", id).maybeSingle();
   return (data as PostRow | null) ?? null;
+}
+
+/** Live posts of the other kind on the same route, closest date first. Public data, so cached. */
+async function getMatches(id: string): Promise<PostRow[]> {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 120, expire: 600 });
+  const { data } = await createAnonClient().rpc("match_posts", { p_post_id: id, p_limit: 10 });
+  return (data ?? []) as PostRow[];
 }
 
 // Preview text for WhatsApp/Open Graph: route, size, date. Never a phone number.
@@ -58,7 +67,7 @@ async function Content({ params, searchParams }: {
   if (!post && user) {
     // the owner can still open their own found or expired posts
     const { data: own } = await supabase.from("posts")
-      .select("id, kind, from_place, to_place, shipping_lines, sizes, container_state, trucks_count, available_on, note, created_at, expires_at, owner_id, status")
+      .select("id, kind, from_place, to_place, to_places, shipping_lines, sizes, container_state, trucks_count, available_on, note, created_at, expires_at, owner_id, status")
       .eq("id", id).eq("owner_id", user.id).maybeSingle();
     if (own) {
       const { data: me } = await supabase.from("public_profiles").select("full_name, company, role").eq("id", user.id).maybeSingle();
@@ -69,10 +78,23 @@ async function Content({ params, searchParams }: {
   if (!post) notFound();
 
   const [places, labels] = await Promise.all([getPlaces(), getLabels(locale)]);
-  const d = describePost(post, new Map(places.map((p) => [p.code, p])), labels, locale);
+  const byCode = new Map(places.map((p) => [p.code, p]));
+  const d = describePost(post, byCode, labels, locale);
   const t = labels.post;
   const isOwner = user?.id === post.owner_id;
   const live = status === "active";
+
+  // Matches: the other side of this route. Only live posts have them.
+  const matches = live ? await getMatches(id) : [];
+  let newMatches = 0;
+  if (live && isOwner && matches.length) {
+    // count what arrived since the owner last looked, then record this look
+    const { data: seen } = await supabase.from("posts").select("matches_seen_at").eq("id", id).maybeSingle();
+    const since = seen?.matches_seen_at ? Date.parse(seen.matches_seen_at) : 0;
+    newMatches = matches.filter((m) => Date.parse(m.created_at) > since).length;
+    if (newMatches) await supabase.rpc("mark_matches_seen", { p_post_id: id });
+  }
+  const boardHref = `/?kind=${post.kind === "truck" ? "load" : "truck"}&from=${post.from_place}&to=${post.to_places?.[0] ?? post.to_place}`;
   const days = daysLeft(post.expires_at, now);
   const share = shareUrl(t("shareMessage", { summary: d.summary, url: postUrl(locale, id) }));
 
@@ -159,6 +181,36 @@ async function Content({ params, searchParams }: {
             )}
           </div>
         </div>
+
+        {live && (
+          <section id="matches" className="mt-10 scroll-mt-20">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="flex items-center gap-2 text-xl font-black tracking-tight text-navy sm:text-2xl">
+                  {post.kind === "truck" ? t("matchesTruck") : t("matchesLoad")}
+                  <span className="rounded-full bg-background px-2.5 py-0.5 text-sm font-extrabold text-muted ring-1 ring-line">{matches.length}</span>
+                  {newMatches > 0 && (
+                    <span className="rounded-full bg-orange px-2.5 py-0.5 text-xs font-extrabold text-white">{t("matchesNew", { count: newMatches })}</span>
+                  )}
+                </h2>
+                <p className="mt-1 text-sm text-muted">{t("matchesHelp")}</p>
+              </div>
+              <Link href={boardHref} className="text-sm font-semibold text-brand underline-offset-4 hover:underline">{t("matchesAll")}</Link>
+            </div>
+            {matches.length === 0 ? (
+              <div className="card mt-4 px-6 py-10 text-center">
+                <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand">
+                  {post.kind === "truck" ? <Box className="h-6 w-6" /> : <Truck className="h-6 w-6" />}
+                </span>
+                <p className="mx-auto mt-3 max-w-sm text-sm text-muted">{t("matchesEmpty")}</p>
+              </div>
+            ) : (
+              <ul className="mt-4 flex flex-col gap-3">
+                {matches.map((m, i) => <PostCard key={m.id} post={m} byCode={byCode} labels={labels} locale={locale} now={now} index={i} />)}
+              </ul>
+            )}
+          </section>
+        )}
       </main>
     </>
   );

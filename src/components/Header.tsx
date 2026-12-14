@@ -14,8 +14,19 @@ async function Account({ locale }: { locale: string }) {
   if (!user) {
     return <Link href="/signin" className="btn-navy min-h-10 whitespace-nowrap px-4 text-sm sm:px-5">{t("signIn")}</Link>;
   }
+  // new matches on the member's live posts since they last looked
+  const { data: fresh } = await supabase.rpc("my_new_matches");
+  const newMatches = typeof fresh === "number" ? fresh : 0;
   return (
     <div className="flex items-center gap-2">
+      <Link href="/me" className="relative inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-navy transition hover:bg-brand-50">
+        {t("myPosts")}
+        {newMatches > 0 && (
+          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-orange px-1.5 text-[11px] font-extrabold text-white" aria-label={t("newMatches", { count: newMatches })}>
+            {newMatches}
+          </span>
+        )}
+      </Link>
       <Link href="/post/new?type=truck" className="btn-orange hidden min-h-10 px-4 text-sm sm:inline-flex">
         <Plus className="h-4 w-4" />{t("post")}
       </Link>

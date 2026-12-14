@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { LINES, SIZES, STATES, addDays, todayKigali } from "@/lib/board";
+import { LINES, MAX_DESTINATIONS, SIZES, STATES, addDays, todayKigali } from "@/lib/board";
 import { getLabels } from "@/lib/describe";
 import { getPlaces } from "@/lib/places";
 import { createClient } from "@/lib/supabase/server";
@@ -59,9 +59,28 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
                 <option value="" disabled>{t("pick")}</option>{options}
               </select></label>
           </div>
+          {/* "Rwanda, Bukavu or Goma": extra destinations are optional and share the name */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {Array.from({ length: MAX_DESTINATIONS - 1 }, (_, i) => (
+              <label key={i}><span className="label">{t("toAlso")}</span>
+                <select name="to" defaultValue="" className="field">
+                  <option value="">{t("none")}</option>{options}
+                </select></label>
+            ))}
+          </div>
+          <p className="hint">{t("toHelp")}</p>
         </Section>
 
         <Section title={t("sectionCargo")}>
+          <fieldset>
+            <legend className="label">{t("state")}</legend>
+            <div className="flex flex-wrap gap-2">
+              {STATES.map((s) => (
+                <label key={s} className="chip"><input type="radio" name="state" value={s} required defaultChecked={s === "empty"} /><span>{labels.states(s)}</span></label>
+              ))}
+            </div>
+            <p className="hint">{t("stateHelp")}</p>
+          </fieldset>
           <fieldset>
             <legend className="label">{t("lines")}</legend>
             <div className="flex flex-wrap gap-2">
@@ -75,14 +94,6 @@ async function Form({ locale, searchParams }: { locale: string; searchParams: Pr
             <div className="flex flex-wrap gap-2">
               {SIZES.map((s) => (
                 <label key={s} className="chip"><input type="checkbox" name="sizes" value={s} /><span>{s}</span></label>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend className="label">{t("state")}</legend>
-            <div className="flex flex-wrap gap-2">
-              {STATES.map((s) => (
-                <label key={s} className="chip"><input type="radio" name="state" value={s} required defaultChecked={s === "empty"} /><span>{labels.states(s)}</span></label>
               ))}
             </div>
           </fieldset>

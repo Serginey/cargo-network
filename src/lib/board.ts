@@ -3,8 +3,9 @@ import { z } from "zod";
 export const KINDS = ["truck", "load"] as const;
 export const LINES = ["CMA_CGM", "PIL", "MAERSK", "MSC", "OTHER", "NONE"] as const;
 export const SIZES = ["20ft", "40ft"] as const;
-export const STATES = ["empty", "loaded"] as const;
+export const STATES = ["empty", "loaded", "none"] as const;
 export const PAGE_SIZE = 20;
+export const MAX_DESTINATIONS = 3;
 
 export type Kind = (typeof KINDS)[number];
 
@@ -43,12 +44,16 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
   };
 }
 
+/**
+ * A post as the form sends it. `to` is 1..3 distinct destinations ("Rwanda, Bukavu or Goma").
+ * A "none" container state means loose cargo or a flatbed: sizes and lines are then dropped.
+ */
 export const postSchema = z.object({
   kind: z.enum(KINDS),
   from: z.string().regex(placeCode),
-  to: z.string().regex(placeCode),
-  lines: z.array(z.enum(LINES)).min(1).max(6),
-  sizes: z.array(z.enum(SIZES)).min(1).max(2),
+  to: z.array(z.string().regex(placeCode)).min(1).max(MAX_DESTINATIONS),
+  lines: z.array(z.enum(LINES)).max(6),
+  sizes: z.array(z.enum(SIZES)).max(2),
   state: z.enum(STATES),
   trucks: z.coerce.number().int().min(1).max(50),
   date: z.string().regex(isoDate),
@@ -58,7 +63,11 @@ export const postSchema = z.object({
     .max(140)
     .refine((v) => !/(https?:\/\/|www\.|\.(com|net|org|rw|tz|ke|ug|cd|co)\b)/i.test(v), "link")
     .refine((v) => !/\d[\d ().-]{7,}\d/.test(v), "phone"),
-}).refine((v) => v.from !== v.to, { path: ["to"] });
+})
+  .refine((v) => !v.to.includes(v.from), { path: ["to"], message: "same" })
+  .refine((v) => new Set(v.to).size === v.to.length, { path: ["to"], message: "repeated" })
+  .refine((v) => v.state === "none" || (v.sizes.length >= 1 && v.lines.length >= 1), { path: ["sizes"], message: "required" })
+  .transform((v) => (v.state === "none" ? { ...v, sizes: [], lines: ["NONE" as const] } : v));
 
 /** Today as YYYY-MM-DD in Africa/Kigali (UTC+2), the default for new posts. */
 export function todayKigali(now = new Date()): string {

@@ -59,7 +59,7 @@ async function Board({ locale, searchParams }: { locale: string; searchParams: P
   const build = (kind: Kind, select: string, opts?: { count: "exact"; head: true }) => {
     let q = db.from("board_posts").select(select, opts).eq("kind", kind);
     if (f.from) q = q.eq("from_place", f.from);
-    if (f.to) q = q.eq("to_place", f.to);
+    if (f.to) q = q.contains("to_places", [f.to]);
     if (f.line) q = q.contains("shipping_lines", [f.line]);
     if (f.size) q = q.contains("sizes", [f.size]);
     if (f.date) q = q.gte("available_on", f.date);
@@ -169,6 +169,15 @@ async function Board({ locale, searchParams }: { locale: string; searchParams: P
           <Plus className="h-4 w-4" />{f.kind === "truck" ? labels.board("postTruck") : labels.board("postLoad")}
         </Link>
       </div>
+
+      {/* the other side of the same route: a truck owner looks for loads, a cargo owner for trucks */}
+      {(f.from || f.to) && (
+        <Link href={href(f, f.kind === "truck" ? "load" : "truck")} scroll={false}
+          className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand transition hover:bg-brand-100">
+          <span>{f.kind === "truck" ? labels.board("flipToLoads") : labels.board("flipToTrucks")}</span>
+          <ArrowRight className="h-4 w-4 shrink-0" />
+        </Link>
+      )}
 
       {page.length === 0 ? (
         <div className="card mt-4 px-6 py-14 text-center">

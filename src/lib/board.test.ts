@@ -21,15 +21,30 @@ describe("parseFilters", () => {
 });
 
 describe("postSchema", () => {
-  const ok = { kind: "truck", from: "kigali", to: "goma", lines: ["PIL"], sizes: ["20ft", "40ft"], state: "empty", trucks: "2", date: "2026-12-10", note: "Ready now" };
+  const ok = { kind: "truck", from: "kigali", to: ["goma"], lines: ["PIL"], sizes: ["20ft", "40ft"], state: "empty", trucks: "2", date: "2026-12-10", note: "Ready now" };
   it("accepts a good post", () => expect(postSchema.safeParse(ok).success).toBe(true));
-  it("rejects same from and to", () => expect(postSchema.safeParse({ ...ok, to: "kigali" }).success).toBe(false));
+  it("rejects same from and to", () => expect(postSchema.safeParse({ ...ok, to: ["kigali"] }).success).toBe(false));
+  it("accepts up to three distinct destinations", () => {
+    expect(postSchema.safeParse({ ...ok, to: ["kigali_x", "bukavu", "goma"] }).success).toBe(true);
+    expect(postSchema.safeParse({ ...ok, to: ["goma", "goma"] }).success).toBe(false);
+    expect(postSchema.safeParse({ ...ok, to: ["a", "b", "c", "d"] }).success).toBe(false);
+    expect(postSchema.safeParse({ ...ok, to: [] }).success).toBe(false);
+    expect(postSchema.safeParse({ ...ok, to: ["goma", "kigali"] }).success).toBe(false);
+  });
+  it("drops sizes and lines for a no-container post", () => {
+    const r = postSchema.safeParse({ ...ok, state: "none", sizes: [], lines: [] });
+    expect(r.success).toBe(true);
+    expect(r.data).toMatchObject({ sizes: [], lines: ["NONE"] });
+    const r2 = postSchema.safeParse({ ...ok, state: "none" });
+    expect(r2.data).toMatchObject({ sizes: [], lines: ["NONE"] });
+  });
   it("rejects links and phone numbers in the note", () => {
     expect(postSchema.safeParse({ ...ok, note: "see www.x.com" }).success).toBe(false);
     expect(postSchema.safeParse({ ...ok, note: "call 0788 123 456" }).success).toBe(false);
   });
-  it("rejects empty size list and too many trucks", () => {
+  it("rejects empty size list for a container post and too many trucks", () => {
     expect(postSchema.safeParse({ ...ok, sizes: [] }).success).toBe(false);
+    expect(postSchema.safeParse({ ...ok, lines: [] }).success).toBe(false);
     expect(postSchema.safeParse({ ...ok, trucks: "51" }).success).toBe(false);
   });
 });

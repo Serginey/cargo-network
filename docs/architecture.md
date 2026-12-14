@@ -46,10 +46,11 @@ Contact reveal: server action 302 -> wa.me/<number>?text=...  (number never rend
 | Route | Access | Reads | Writes (action) |
 |---|---|---|---|
 | `/` board | public | `board_posts`, `places`, counts per tab | `signOut` |
-| `/p/[id]` | public; Contact needs sign-in | `board_posts` (cached), session | `contactPoster`, `markFound` |
+| `/p/[id]` | public; Contact needs sign-in | `board_posts`, `match_posts()` (both cached), session | `contactPoster`, `markFound`, `mark_matches_seen()` for the owner |
 | `/post/new` | member with profile | session, `places` | `createPost` via `create_post()` |
 | `/signin`, `/signin/verify` | anyone | Turnstile site key | `sendCode`, `verifyCode` |
 | `/welcome` | signed-in, no profile | session, `get_my_whatsapp()` | `saveProfile` + `set_my_whatsapp()` |
+| `/me` | member | `my_posts()` with match counts | none |
 
 ## 3. Three database clients
 
@@ -64,7 +65,7 @@ admin client has one call site.
 
 ## 4. Data model and security boundary
 
-Two migrations (`supabase/migrations/`). Every table has RLS on and default grants revoked;
+Three migrations (`supabase/migrations/`). Every table has RLS on and default grants revoked;
 browsers get only explicit column-level grants. Views give anonymous visitors a safe
 projection. Security-definer functions are the only write paths for posts, numbers and
 rate limits.
@@ -74,12 +75,17 @@ auth.users 1:1 profiles 1:1 profile_contacts   (no grants, no policies)
                  |
                  | owner_id 1:n
                  v
-places --from/to--> posts --> post_contacts <-- profiles (member_id)
+places --from, to_places[1..3]--> posts --> post_contacts <-- profiles (member_id)
                                                  rate_events (standalone)
 
+posts.container_state: empty | loaded | none (flatbed / loose cargo: no sizes, line NONE)
+posts.matches_seen_at: when the owner last opened the matches
+
 views:     public_profiles (active profiles, no number)
-           board_posts     (live posts joined to public_profiles)
+           board_posts     (live posts joined to public_profiles, with to_places)
 functions: create_post(), reveal_contact(), set_my_whatsapp(), get_my_whatsapp(),
+           mark_matches_seen() [security definer]
+           match_posts(), my_posts(), my_new_matches() [security invoker, read views]
            check_rate_limit() [service_role only]
 ```
 
@@ -113,12 +119,20 @@ WhatsApp for phone. Identity rides in a 10-minute httpOnly cookie between the tw
 
 ## 6. Posting and contact reveal
 
-Create post: Zod validates, `create_post()` requires an active profile, date within -1..+60
-days, fewer than 3 live posts, no identical post in 24 h, and a slot of 5 per day. Error codes
+Create post: Zod validates, `create_post()` takes 1..3 distinct destinations, requires an
+active profile, date within -1..+60 days, fewer than 3 live posts, no identical post in 24 h,
+and a slot of 5 per day. A `none` container state drops sizes and sets the line to NONE. Error codes
 map to reasons (P0001 limit, P0002 duplicate, P0003 slow, 28000 -> `/welcome`). Redirect to
 `/p/[id]`, which carries Open Graph tags for WhatsApp previews.
 
 Mark found: plain update of `status`; the RLS update policy is the only guard.
+
+Route matches: `match_posts(post_id)` returns live posts of the other kind with the same
+origin, a shared destination and a date within 7 days, closest date first. It reads only
+`board_posts`, so the post page caches it with the anon client and shows it to everyone.
+The owner also sees how many arrived since they last looked (`matches_seen_at`); opening
+the page calls `mark_matches_seen()`. `/me` lists the member's posts with match counts from
+`my_posts()`, and the header badge sums `my_new_matches()` over live posts.
 
 Contact reveal: `contactPoster` calls `reveal_contact(post_id)` as the member. Guards: signed
 in, active profile, post live, not own post, number exists. First reveal of a post spends one
@@ -196,7 +210,7 @@ Hosting is not pinned; any host that runs Next.js 16 with server actions will do
 - Jobs and reviews: `jobs`, `reviews`, two-sided confirmation, blind reveal, one reply,
   `member_stats` view. `post_contacts` already records the evidence they need.
 - Moderation: `reports`, `admin_roles`, `audit_log`, `/admin/reports`.
-- Member pages: `/me`, `/u/[id]`, `/settings` with deletion; `/privacy`, `/terms`, `/about`.
+- Member pages: `/u/[id]`, `/settings` with deletion; `/privacy`, `/terms`, `/about`.
 - Housekeeping: scheduled expiry of posts and purge of `rate_events` older than 24 h.
   Today expiry is only the `expires_at > now()` predicate, and `rate_events` grows unbounded.
 - Post editing, Report button, database tests in CI, Playwright specs, PWA manifest,

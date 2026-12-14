@@ -3,8 +3,8 @@ import { formatDay } from "@/lib/board";
 import type { Place } from "@/lib/places";
 
 export type PostRow = {
-  id: string; kind: "truck" | "load"; from_place: string; to_place: string;
-  shipping_lines: string[]; sizes: string[]; container_state: "empty" | "loaded";
+  id: string; kind: "truck" | "load"; from_place: string; to_place: string; to_places: string[];
+  shipping_lines: string[]; sizes: string[]; container_state: "empty" | "loaded" | "none";
   trucks_count: number; available_on: string; note: string | null;
   created_at: string; expires_at: string; owner_id: string;
   owner_name: string; owner_company: string | null; owner_role: string;
@@ -28,11 +28,15 @@ export function describePost(p: PostRow, byCode: Map<string, Place>, l: Labels, 
       : pl.name;
   };
   const from = name(p.from_place);
-  const to = name(p.to_place);
+  // older rows carry only to_place; newer ones list every destination
+  const destinations = (p.to_places?.length ? p.to_places : [p.to_place]).map(name);
+  const to = destinations.join(" / ");
   const trucks = l.board("trucks", { count: p.trucks_count });
-  const sizes = p.sizes.join(" / ");
+  const state = l.states(p.container_state);
+  // a no-container post has no sizes: show the state instead so the line is never blank
+  const sizes = p.sizes.length ? p.sizes.join(" / ") : state;
   const lines = p.shipping_lines.map((x) => l.lines(x)).join(", ");
   const date = formatDay(p.available_on, locale);
   const summary = l.post("summary", { from, to, trucks, sizes, lines, date });
-  return { from, to, trucks, sizes, lines, date, summary, state: l.states(p.container_state) };
+  return { from, to, destinations, trucks, sizes, lines, date, summary, state };
 }

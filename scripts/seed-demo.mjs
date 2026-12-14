@@ -23,8 +23,10 @@ const MEMBERS = [
   { key: "aline",  email: "aline@demo.local",  name: "Aline Uwase",    company: null,                role: "cargo_owner", lang: "rw", wa: "+250788000015" },
 ];
 
-// [owner, kind, from, to, lines, sizes, state, trucks, days from today, minutes ago, note]
+// [owner, kind, from, to (one code or a list), lines, sizes, state, trucks, days from today, minutes ago, note]
 const POSTS = [
+  ["hassan", "truck", "dar_es_salaam", ["kigali", "bukavu", "goma"], ["NONE"], [], "none", 2, 1, 5, "Flatbed, any cargo going west"],
+  ["grace",  "load",  "kigali",        "mombasa",  ["NONE"],             [],               "none",   3, 2, 12,   "Export goods, need flatbeds, no container"],
   ["hassan", "truck", "dar_es_salaam", "kigali",   ["MAERSK", "PIL"],    ["40ft"],         "empty",  3, 1, 8,    "Trucks ready at the port"],
   ["jean",   "truck", "kigali",        "dar_es_salaam", ["NONE"],        ["20ft", "40ft"], "empty",  2, 2, 35,   "Returning empty, good rate"],
   ["peter",  "truck", "mombasa",       "kampala",  ["MSC"],              ["40ft"],         "empty",  1, 1, 90,   null],
@@ -71,8 +73,9 @@ await admin.from("posts").delete().in("owner_id", Object.values(ids));
 const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
 const rows = POSTS.map(([owner, kind, from, to, lines, sizes, state, trucks, inDays, minsAgo, note]) => {
   const created = new Date(Date.now() - minsAgo * 60000);
+  const toPlaces = Array.isArray(to) ? to : [to];
   return {
-    owner_id: ids[owner], kind, from_place: from, to_place: to, shipping_lines: lines, sizes,
+    owner_id: ids[owner], kind, from_place: from, to_place: toPlaces[0], to_places: toPlaces, shipping_lines: lines, sizes,
     container_state: state, trucks_count: trucks, available_on: day(inDays), note,
     created_at: created.toISOString(), expires_at: new Date(created.getTime() + 7 * 86400000).toISOString(),
   };

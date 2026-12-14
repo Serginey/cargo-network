@@ -35,7 +35,9 @@
     "removeFilter": "Kuraho akayunguruzo",
     "postsCount": "{count, plural, one {Igitangazo #} other {Ibitangazo #}}",
     "newest": "Ibishya mbere",
-    "trucksShort": "Amakamyo"
+    "trucksShort": "Amakamyo",
+    "flipToLoads": "Ufite ikamyo ijya iyi nzira? Reba imitwaro ikeneye ikamyo kuri iyi nzira.",
+    "flipToTrucks": "Ufite umutwaro ujya iyi nzira? Reba amakamyo ahari kuri iyi nzira."
   },
   "common": {
     "language": "Ururimi"
@@ -97,7 +99,9 @@
     "signIn": "Injira",
     "signOut": "Sohoka",
     "language": "Ururimi",
-    "post": "Tangaza"
+    "post": "Tangaza",
+    "myPosts": "Ibyo natangaje",
+    "newMatches": "{count, plural, one {# gishya gihuye} other {# bishya bihuye}}"
   },
   "places": {
     "other": "Ahandi ({country})",
@@ -120,7 +124,8 @@
   },
   "states": {
     "empty": "Kontineri irimo ubusa",
-    "loaded": "Kontineri yuzuye"
+    "loaded": "Kontineri yuzuye",
+    "none": "Nta kontineri (ikamyo ya flat)"
   },
   "roles": {
     "truck_owner": "Nyir’ikamyo",
@@ -174,7 +179,17 @@
     "route": "Inzira",
     "kindTruck": "Ikamyo irahari",
     "kindLoad": "Ikamyo irakenewe",
-    "shareHelp": "Sangiza iki gitangazo mu itsinda ryawe rya WhatsApp."
+    "shareHelp": "Sangiza iki gitangazo mu itsinda ryawe rya WhatsApp.",
+    "toAlso": "Cyangwa no muri (si itegeko)",
+    "none": "—",
+    "toHelp": "Ahantu hagera kuri 3. Itangazo ryawe riboneka n’ushaka aho hose muri ho.",
+    "stateHelp": "Hitamo “Nta kontineri” ku mitwaro idapfunyitse cyangwa ikamyo ya flat. Icyo gihe ingano n’ibigo by’amato ntibikenewe.",
+    "matchesTruck": "Imitwaro ijya iyi nzira",
+    "matchesLoad": "Amakamyo ajya iyi nzira",
+    "matchesHelp": "Amatangazo ajya aho ujya, aboneka mu cyumweru kimwe n’itariki yawe.",
+    "matchesEmpty": "Nta gihuye kiraboneka. Sangiza itangazo ryawe, ugaruke nyuma: amatangazo mashya y’iyi nzira azagaragara hano.",
+    "matchesNew": "{count} bishya",
+    "matchesAll": "Reba byose ku kibaho"
   },
   "home": {
     "badge": "Urubuga rw’ibikamyo n’imizigo muri Afurika y’Iburasirazuba",
@@ -196,5 +211,18 @@
   "footer": {
     "tagline": "Duhuza ba nyir’ibikamyo na ba nyir’imizigo muri Afurika y’Iburasirazuba.",
     "note": "Nimero za telefone zigaragarizwa gusa abanyamuryango binjiye, igitangazo kimwe icyarimwe."
+  },
+  "me": {
+    "title": "Ibyo natangaje",
+    "subtitle": "Amatangazo yawe, n’abajya aho ujya.",
+    "post": "Tangaza",
+    "empty": "Nta tangazo ufite. Tangaza ikamyo cyangwa umutwaro, ibihuye bizagaragara hano.",
+    "matches": "{count, plural, =0 {Nta gihuye kiraboneka} one {# gihuye} other {# bihuye}}",
+    "new": "{count} bishya",
+    "status": {
+      "active": "Riracyagaragara",
+      "found": "Byabonetse",
+      "expired": "Ryarangiye"
+    }
   }
 }

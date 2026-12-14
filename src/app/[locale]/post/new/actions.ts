@@ -20,7 +20,8 @@ export async function createPost(formData: FormData) {
   const parsed = postSchema.safeParse({
     kind: kindRaw,
     from: formData.get("from"),
-    to: formData.get("to"),
+    // one required destination plus optional extra ones; blanks are the unused selects
+    to: formData.getAll("to").filter((v) => v !== ""),
     lines: formData.getAll("lines"),
     sizes: formData.getAll("sizes"),
     state: formData.get("state"),

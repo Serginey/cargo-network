@@ -35,7 +35,9 @@
     "removeFilter": "Ondoa kichujio",
     "postsCount": "{count, plural, one {Tangazo #} other {Matangazo #}}",
     "newest": "Mapya kwanza",
-    "trucksShort": "Malori"
+    "trucksShort": "Malori",
+    "flipToLoads": "Una lori linaloenda njia hii? Ona mizigo inayohitaji lori kwenye njia hii.",
+    "flipToTrucks": "Una mzigo unaoenda njia hii? Ona malori yaliyopo kwenye njia hii."
   },
   "common": {
     "language": "Lugha"
@@ -97,7 +99,9 @@
     "signIn": "Ingia",
     "signOut": "Toka",
     "language": "Lugha",
-    "post": "Weka"
+    "post": "Weka",
+    "myPosts": "Matangazo yangu",
+    "newMatches": "{count, plural, one {# jipya linalolingana} other {# mapya yanayolingana}}"
   },
   "places": {
     "other": "Nyingine ({country})",
@@ -120,7 +124,8 @@
   },
   "states": {
     "empty": "Kontena tupu",
-    "loaded": "Kontena yenye mzigo"
+    "loaded": "Kontena yenye mzigo",
+    "none": "Bila kontena (lori la flat)"
   },
   "roles": {
     "truck_owner": "Mmiliki wa lori",
@@ -174,7 +179,17 @@
     "route": "Njia",
     "kindTruck": "Lori linapatikana",
     "kindLoad": "Lori linahitajika",
-    "shareHelp": "Shiriki tangazo hili kwenye kundi lako la WhatsApp."
+    "shareHelp": "Shiriki tangazo hili kwenye kundi lako la WhatsApp.",
+    "toAlso": "Au pia kwenda (hiari)",
+    "none": "—",
+    "toHelp": "Hadi maeneo 3. Tangazo lako linapatikana na yeyote anayetafuta mojawapo.",
+    "stateHelp": "Chagua “Bila kontena” kwa mzigo usio na kontena au lori la flat. Ukubwa na kampuni za meli hazihitajiki.",
+    "matchesTruck": "Mizigo kwenye njia hii",
+    "matchesLoad": "Malori kwenye njia hii",
+    "matchesHelp": "Matangazo yanayoenda upande huo huo, ndani ya wiki moja ya tarehe yako.",
+    "matchesEmpty": "Hakuna yanayolingana bado. Shiriki tangazo lako kisha urudi: matangazo mapya ya njia hii yataonekana hapa.",
+    "matchesNew": "{count} mapya",
+    "matchesAll": "Ona yote kwenye ubao"
   },
   "home": {
     "badge": "Ubao wa malori na mizigo kwa Afrika Mashariki",
@@ -196,5 +211,18 @@
   "footer": {
     "tagline": "Tunaunganisha wamiliki wa malori na wa mizigo kote Afrika Mashariki.",
     "note": "Namba za simu zinaonyeshwa kwa wanachama walioingia tu, tangazo moja kwa wakati."
+  },
+  "me": {
+    "title": "Matangazo yangu",
+    "subtitle": "Matangazo yako, na wanaoenda njia yako.",
+    "post": "Weka",
+    "empty": "Huna tangazo bado. Weka lori au mzigo, yanayolingana yataonekana hapa.",
+    "matches": "{count, plural, =0 {Hakuna yanayolingana bado} one {# linalolingana} other {# yanayolingana}}",
+    "new": "{count} mapya",
+    "status": {
+      "active": "Linaonekana",
+      "found": "Imepatikana",
+      "expired": "Limeisha"
+    }
   }
 }

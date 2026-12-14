@@ -35,7 +35,9 @@
     "removeFilter": "Remove filter",
     "postsCount": "{count, plural, one {# post} other {# posts}}",
     "newest": "Newest first",
-    "trucksShort": "Trucks"
+    "trucksShort": "Trucks",
+    "flipToLoads": "Have a truck going this way? See the loads on this route.",
+    "flipToTrucks": "Have cargo going this way? See the trucks on this route."
   },
   "common": {
     "language": "Language"
@@ -97,7 +99,9 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "language": "Language",
-    "post": "Post"
+    "post": "Post",
+    "myPosts": "My posts",
+    "newMatches": "{count, plural, one {# new match} other {# new matches}}"
   },
   "places": {
     "other": "Other ({country})",
@@ -120,7 +124,8 @@
   },
   "states": {
     "empty": "Empty container",
-    "loaded": "Loaded container"
+    "loaded": "Loaded container",
+    "none": "No container (flatbed)"
   },
   "roles": {
     "truck_owner": "Truck owner",
@@ -174,7 +179,17 @@
     "route": "Route",
     "kindTruck": "Truck available",
     "kindLoad": "Truck needed",
-    "shareHelp": "Share this post in your WhatsApp group."
+    "shareHelp": "Share this post in your WhatsApp group.",
+    "toAlso": "Or also to (optional)",
+    "none": "—",
+    "toHelp": "Up to 3 destinations. Your post is found by anyone searching for any of them.",
+    "stateHelp": "Choose “No container” for loose cargo or a flatbed. Sizes and shipping lines are then not needed.",
+    "matchesTruck": "Loads on this route",
+    "matchesLoad": "Trucks on this route",
+    "matchesHelp": "Posts going the same way, available within a week of your date.",
+    "matchesEmpty": "No matches yet. Share your post and check back: new posts on this route appear here.",
+    "matchesNew": "{count} new",
+    "matchesAll": "See all on the board"
   },
   "home": {
     "badge": "Truck and load board for East Africa",
@@ -196,5 +211,18 @@
   "footer": {
     "tagline": "Connecting truck owners and cargo owners across East Africa.",
     "note": "Phone numbers are shown only to signed-in members, one post at a time."
+  },
+  "me": {
+    "title": "My posts",
+    "subtitle": "Your posts, and who is going the same way.",
+    "post": "Post",
+    "empty": "You have no posts yet. Post a truck or a load and matches will show here.",
+    "matches": "{count, plural, =0 {No matches yet} one {# match} other {# matches}}",
+    "new": "{count} new",
+    "status": {
+      "active": "Live",
+      "found": "Found",
+      "expired": "Expired"
+    }
   }
 }
